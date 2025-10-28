@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBZ Mini‑Quiz: L vs T</title>
+<style>
+  :root { --bg:#0b0f1a; --card:#121a2c; --ink:#e8efff; --muted:#9bb0ff; --accent:#6ea8ff; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{padding:28px 18px;text-align:center;background:linear-gradient(120deg,#0b0f1a,#172448 60%,#0b0f1a)}
+  h1{margin:0;font-size:clamp(24px,4vw,36px)}
+  .sub{opacity:.8;margin-top:6px}
+  main{max-width:900px;margin:20px auto;padding:0 14px 40px}
+  .card{background:var(--card);border:1px solid #243257;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35);padding:18px;margin:12px 0}
+  .q{font-weight:800;margin:0 0 10px;font-size:20px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+  button.opt{appearance:none;border:1px solid #2e4377;background:#13224a;color:var(--ink);padding:14px;border-radius:12px;cursor:pointer;font-weight:800;font-size:16px;transition:.15s transform,.15s border,.15s background}
+  button.opt:hover{transform:translateY(-1px);border-color:var(--accent);background:#182c5f}
+  .result{display:none;align-items:center;gap:16px}
+  .result img{width:140px;max-width:40vw;height:auto;border-radius:10px;border:1px solid #2a3e70;background:#0d152a}
+  .tag{display:inline-block;border:1px solid #3956a6;border-radius:999px;padding:2px 8px;font-size:12px;margin-right:6px;opacity:.9}
+  .desc{opacity:.92}
+  .again{margin-top:14px}
+  .footer{font-size:13px;opacity:.75;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Which Dragon Ball Character Are You? (Ultra‑Mini)</h1>
+  <p class="sub">One question. Two destinies. Peak science.</p>
+</header>
+<main>
+  <section id="quiz" class="card">
+    <p class="q">What letter does your name start with?</p>
+    <div class="opts">
+      <button class="opt" data-choice="L">L</button>
+      <button class="opt" data-choice="T">T</button>
+    </div>
+  </section>
+
+  <section id="result" class="card result">
+    <img id="charImg" alt="Character image">
+    <div>
+      <h2 id="charName" style="margin:0 0 6px"></h2>
+      <div id="charTags" style="margin-bottom:8px"></div>
+      <p id="charDesc" class="desc"></p>
+      <div class="again">
+        <button class="opt" onclick="resetQuiz()">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Fan-made for fun. Please don’t @ me, Vegeta.</div>
+</main>
+
+<script>
+  const DATA = {
+    L: {
+      name: "Son Goku",
+      img: "https://upload.wikimedia.org/wikipedia/en/2/2c/Goku_Coloured.png",
+      tags: ["Hero","Saiyan","Optimistic","Hungry"],
+      desc: "You picked L — that stands for Legendary Lunch‑destroyer. You’re Goku: upbeat, wildly powerful, and somehow still surprised by basic math. You fight for friends, train for fun, and accidentally save the universe between snacks."
+    },
+    T: {
+      name: "Yamcha (yeah… sorry)",
+      img: "https://upload.wikimedia.org/wikipedia/en/2/21/Yamcha_Dragon_Ball.png",
+      tags: ["Meme Legend","Human","Wolf Fang Fist?","RIP Pose Enthusiast"],
+      desc: "Chose T? Brutal. You’re Yamcha — canonically undefeated at losing. Loyal, brave, and constantly volunteering as a crater model. On the bright side, you’ve got heart, a baseball contract, and the entire internet behind your glow‑up."
+    }
+  };
+
+  const quiz = document.getElementById('quiz');
+  const result = document.getElementById('result');
+  const charImg = document.getElementById('charImg');
+  const charName = document.getElementById('charName');
+  const charDesc = document.getElementById('charDesc');
+  const charTags = document.getElementById('charTags');
+
+  document.querySelectorAll('button.opt[data-choice]').forEach(btn=>{
+    btn.addEventListener('click', ()=> showResult(btn.dataset.choice));
+  });
+
+  function showResult(letter){
+    const r = DATA[letter];
+    if(!r) return;
+    charImg.src = r.img;
+    charImg.alt = r.name;
+    charName.textContent = r.name;
+    charDesc.textContent = r.desc;
+    charTags.innerHTML = r.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+    quiz.style.display = 'none';
+    result.style.display = 'flex';
+  }
+
+  function resetQuiz(){
+    result.style.display = 'none';
+    quiz.style.display = 'block';
+  }
+</script>
+</body>
+</html>
